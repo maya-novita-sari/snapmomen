@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tes Kamera USB - Snapmomen</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;padding:16px;background:#FDF0DC;color:#3B2E2A}
+  main{max-width:560px;margin:0 auto}
+  button{padding:14px 18px;border-radius:14px;border:0;background:#5FD3C3;font-weight:700;font-size:1rem;width:100%}
+  pre{background:#fff;padding:12px;border-radius:12px;white-space:pre-wrap;word-break:break-all;font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+  <h2>Tes Kamera USB (WebUSB)</h2>
+  <p>Colok kamera Canon lewat OTG atau hub ke tablet dan nyalakan kamera. Tutup aplikasi kamera lain dulu. Lalu tekan tombol.</p>
+  <button id="scanBtn" type="button">Cari Kamera USB</button>
+  <pre id="log">Menunggu...</pre>
+</main>
+<script>
+const CANON_VENDOR_ID = 0x04a9;
+const STILL_IMAGE_CLASS = 6;
+const PTP_GET_DEVICE_INFO = 0x1001;
+const PTP_TYPE_COMMAND = 1;
+const PTP_TYPE_DATA = 2;
+const PTP_TYPE_RESPONSE = 3;
+const PTP_RESPONSE_OK = 0x2001;
+const READ_BUFFER_BYTES = 4096;
+
+const logEl = document.getElementById('log');
+
+function log(line) {
+  logEl.textContent += '\n' + line;
+}
+
+function hex(value, digits) {
+  return '0x' + value.toString(16).padStart(digits, '0');
+}
+
+function findPtpInterface(device) {
+  const config = device.configuration || device.configurations[0];
+  for (const usbInterface of config.interfaces) {
+    const alt = usbInterface.alternates.find((item) => item.interfaceClass === STILL_IMAGE_CLASS);
+    if (alt) return { number: usbInterface.interfaceNumber, alt };
+  }
+  return null;
+}
+
+function findEndpoint(alt, direction) {
+  return alt.endpoints.find((endpoint) => endpoint.type === 'bulk' && endpoint.direction === direction);
+}
+
+function buildGetDeviceInfoCommand() {
+  const buffer = new ArrayBuffer(12);
+  const view = new DataView(buffer);
+  view.setUint32(0, 12, true);
+  view.setUint16(4, PTP_TYPE_COMMAND, true);
+  view.setUint16(6, PTP_GET_DEVICE_INFO, true);
+  view.setUint32(8, 1, true);
+  return buffer;
+}
+
+function describeContainer(dataView) {
+  return {
+    type: dataView.getUint16(4, true),
+    code: dataView.getUint16(6, true),
+  };
+}
+
+async function exchangePtp(device, endpoints) {
+  await device.transferOut(endpoints.out.endpointNumber, buildGetDeviceInfoCommand());
+  const seen = [];
+  for (let step = 0; step < 4; step += 1) {
+    const result = await device.transferIn(endpoints.in.endpointNumber, READ_BUFFER_BYTES);
+    if (!result.data || result.data.byteLength < 12) break;
+    const info = describeContainer(result.data);
+    seen.push(info);
+    if (info.type === PTP_TYPE_RESPONSE) break;
+  }
+  return seen;
+}
+
+async function inspectDevice(device) {
+  log(`Perangkat: ${device.manufacturerName || '?'} ${device.productName || '?'} (${hex(device.vendorId, 4)}:${hex(device.productId, 4)})`);
+  await device.open();
+  log('open: berhasil');
+  if (device.configuration === null) await device.selectConfiguration(1);
+  const ptp = findPtpInterface(device);
+  if (!ptp) throw new Error('Tidak ada interface kamera (kelas 6). Kamera mungkin belum menyala atau mode USB salah.');
+  await device.claimInterface(ptp.number);
+  log(`claimInterface ${ptp.number}: berhasil`);
+  const endpoints = { in: findEndpoint(ptp.alt, 'in'), out: findEndpoint(ptp.alt, 'out') };
+  if (!endpoints.in || !endpoints.out) throw new Error('Endpoint bulk tidak lengkap.');
+  const seen = await exchangePtp(device, endpoints);
+  const response = seen.find((item) => item.type === PTP_TYPE_RESPONSE);
+  const gotData = seen.some((item) => item.type === PTP_TYPE_DATA);
+  log(`PTP: data=${gotData} respon=${response ? hex(response.code, 4) : 'tidak ada'}`);
+  const ok = response && response.code === PTP_RESPONSE_OK;
+  log(ok ? 'HASIL: BISA. Kamera bisa diajak bicara dari browser.' : 'HASIL: koneksi terbuka tapi respon kamera tidak normal.');
+  await device.releaseInterface(ptp.number);
+  await device.close();
+}
+
+function explainError(err) {
+  const name = err && err.name;
+  if (name === 'NotFoundError') return 'Tidak ada kamera yang dipilih (atau tidak terdeteksi). Cek kabel OTG dan nyalakan kamera.';
+  if (name === 'SecurityError') return 'Akses USB diblokir. Pastikan halaman HTTPS.';
+  if (name === 'NetworkError') return 'Gagal membuka kamera. Tutup aplikasi lain yang memakai kamera, lalu coba lagi.';
+  return (err && err.message) || String(err);
+}
+
+async function runScan() {
+  logEl.textContent = 'Mulai...';
+  if (!navigator.usb) {
+    log('Browser ini tidak mendukung WebUSB. Pakai Chrome di Android.');
+    return;
+  }
+  if (!window.isSecureContext) log('Peringatan: halaman bukan HTTPS.');
+  try {
+    const device = await navigator.usb.requestDevice({ filters: [{ vendorId: CANON_VENDOR_ID }] });
+    await inspectDevice(device);
+  } catch (err) {
+    log('GAGAL: ' + explainError(err));
+  }
+}
+
+document.getElementById('scanBtn').addEventListener('click', runScan);
+</script>
+</body>
+</html>
