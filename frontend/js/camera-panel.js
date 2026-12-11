@@ -45,7 +45,8 @@ function stopCameraPreview() {
   setVideoStream('cameraModalPreview', null);
 }
 
-async function openCameraStream(deviceId) {
+async function openCameraStream(deviceId, allowPrompt = false) {
+  if (deviceId === DSLR_USB_DEVICE_ID) return openDslrStream({ allowPrompt });
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
     throw new Error('Browser tidak mendukung kamera. Pakai HTTPS atau localhost.');
   }
@@ -70,6 +71,12 @@ async function refreshCameraInputs() {
 async function ensureCameraPermission() {
   const probe = await openCameraStream('');
   stopStream(probe);
+}
+
+// Pilihan Canon DSLR (USB) selalu tampil di modal supaya bisa dihubungkan pertama kali.
+function withDslrChoice(inputs) {
+  if (!isDslrSupported() || inputs.some((input) => input.deviceId === DSLR_USB_DEVICE_ID)) return inputs;
+  return [...inputs, buildDslrInput()];
 }
 
 function renderCameraDeviceList() {
@@ -110,7 +117,7 @@ async function runCameraTest() {
   renderCameraError('');
   stopStream(CameraPanelState.testStream);
   try {
-    CameraPanelState.testStream = await openCameraStream(CameraPanelState.selectedId);
+    CameraPanelState.testStream = await openCameraStream(CameraPanelState.selectedId, true);
     setVideoStream('cameraModalPreview', CameraPanelState.testStream);
   } catch (err) {
     setVideoStream('cameraModalPreview', null);
@@ -126,7 +133,7 @@ async function openCameraModal() {
   } catch (err) {
     renderCameraError(describeCameraError(err));
   }
-  CameraPanelState.inputs = await listVideoInputs();
+  CameraPanelState.inputs = withDslrChoice(await listVideoInputs());
   const saved = findSavedCamera();
   CameraPanelState.selectedId = saved ? saved.deviceId : '';
   renderCameraDeviceList();
@@ -180,7 +187,7 @@ async function handleCameraDeviceChange() {
   }
   renderCameraError('');
   if (document.getElementById('cameraModal').classList.contains('open')) {
-    CameraPanelState.inputs = await listVideoInputs();
+    CameraPanelState.inputs = withDslrChoice(await listVideoInputs());
     renderCameraDeviceList();
   } else {
     await startCardPreview();
@@ -195,6 +202,10 @@ async function setupCameraPanel() {
   document.getElementById('cameraCloseBtn').addEventListener('click', closeCameraModal);
   if (!navigator.mediaDevices) return renderCameraError('Kamera hanya jalan di HTTPS atau localhost.');
   navigator.mediaDevices.addEventListener('devicechange', handleCameraDeviceChange);
+  if (isDslrSupported()) {
+    navigator.usb.addEventListener('connect', handleCameraDeviceChange);
+    navigator.usb.addEventListener('disconnect', handleCameraDeviceChange);
+  }
   CameraPanelState.settings = await loadDeviceSettings();
   await refreshCameraInputs();
   await startCardPreview();

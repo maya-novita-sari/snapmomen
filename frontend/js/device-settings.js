@@ -54,9 +54,16 @@ function buildVideoConstraints(deviceId) {
   return { deviceId: { ideal: deviceId } };
 }
 
+function buildDslrInput() {
+  return { deviceId: DSLR_USB_DEVICE_ID, label: DSLR_USB_LABEL, kind: 'dslr-usb' };
+}
+
+// Daftar kamera: webcam biasa ditambah Canon DSLR (USB) kalau sudah pernah dihubungkan.
 async function listVideoInputs() {
   const devices = await navigator.mediaDevices.enumerateDevices();
-  return devices.filter((device) => device.kind === 'videoinput');
+  const webcams = devices.filter((device) => device.kind === 'videoinput');
+  const hasPairedDslr = (await listPairedCanonDevices()).length > 0;
+  return hasPairedDslr ? [...webcams, buildDslrInput()] : webcams;
 }
 
 // deviceId bisa berubah antar browser atau setelah izin direset, jadi label dipakai sebagai cadangan.
@@ -67,8 +74,24 @@ async function resolveCameraDeviceId(settings) {
   return byLabel ? byLabel.deviceId : '';
 }
 
+// Kamera DSLR tersimpan dibuka tanpa klik (izin USB sudah ada). Kalau gagal, studio jatuh ke webcam biasa.
+async function tryOpenSavedDslr() {
+  try {
+    return await openDslrStream({ allowPrompt: false });
+  } catch (err) {
+    console.warn('Kamera DSLR tidak bisa dibuka, pakai webcam:', err);
+    if (typeof showToast === 'function') showToast(describeDslrError(err));
+    return null;
+  }
+}
+
 // Membuka kamera default admin. Kalau kamera tersimpan tidak ada, otomatis pakai kamera bawaan browser.
 async function openConfiguredCameraStream() {
+  const savedSettings = await loadDeviceSettings();
+  if (savedSettings.kamera_device_id === DSLR_USB_DEVICE_ID) {
+    const dslrStream = await tryOpenSavedDslr();
+    if (dslrStream) return dslrStream;
+  }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
     throw new Error('Browser tidak mendukung kamera. Pakai HTTPS atau localhost.');
   }
