@@ -3,52 +3,113 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Snapmomen - Studio Foto Instan</title>
+<title>Snap Moment - Studio Foto Instan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/landing.css">
 </head>
-<body>
+<body class="lp">
 
-<header class="topbar">
-  <div class="brand">Snap<span>momen</span></div>
+<header class="lp-header">
+  <a href="#home" class="lp-profile" aria-label="Profil akun">
+    <span class="lp-logo" id="profileAvatar" aria-hidden="true"></span>
+    <span class="lp-profile-name" id="profileName"></span>
+  </a>
+  <nav class="lp-nav" aria-label="Menu utama">
+    <a href="#frame">Frame</a>
+    <a href="#about">About</a>
+    <a href="#home">Home</a>
+    <a href="#service">Service</a>
+    <a href="#hasil">Galeri</a>
+  </nav>
   <div class="nav-actions" id="navActions"></div>
 </header>
 
-<section class="hero">
-  <div class="hero-copy">
-    <h1>Rekam momen seru, cetak dalam hitungan detik.</h1>
-    <p>Studio foto instan dengan filter, bingkai gratis, dan bingkai premium eksklusif. Ambil pose terbaikmu, pilih bingkai favorit, lalu cetak atau simpan langsung dari layar.</p>
-    <a href="#" class="btn btn-primary" id="ctaStartBtn">Coba Foto Sekarang</a>
-  </div>
-</section>
-
-<section class="section">
-  <h2 class="section-title">Galeri Hasil Foto</h2>
-  <p class="section-sub">Beberapa hasil dari studio Snapmomen.</p>
-  <div class="gallery-grid" id="galleryGrid"></div>
-  <div class="gallery-more">
-    <button class="btn btn-outline" id="galleryMoreBtn" style="display:none">Lihat Lebih Banyak</button>
-  </div>
-</section>
-
-<section class="section">
-  <h2 class="section-title">Pilihan Bingkai</h2>
-  <p class="section-sub">Bingkai gratis siap dipakai langsung. Upgrade premium untuk koleksi eksklusif yang ga bisa kamu temuin di tempat lain!</p>
-  <div class="frame-showcase" id="frameShowcase"></div>
-</section>
-
-<section class="section">
-  <div class="cta-strip">
-    <div>
-      <h2 style="margin:0 0 6px">Siap berfoto?</h2>
-      <p style="margin:0;opacity:.75">Langsung buka dari browser, tanpa instal.</p>
+<main>
+  <section class="lp-hero" id="home">
+    <h1 class="lp-wordmark">
+      <img src="assets/landing/hero-wordmark.svg" alt="Snap Moment" width="800" height="230">
+    </h1>
+    <a href="#" class="lp-btn js-start">Let's start !</a>
+    <div class="lp-follow">
+      <span class="lp-follow-label">follow us</span>
+      <a class="lp-pill" data-link="instagram" href="#" target="_blank" rel="noopener">
+        <img src="assets/landing/icon-instagram.svg" alt="" width="19" height="19">Instagram
+      </a>
+      <a class="lp-pill" data-link="tiktok" href="#" target="_blank" rel="noopener">
+        <img src="assets/landing/icon-tiktok.svg" alt="" width="14" height="18">TikTok
+      </a>
     </div>
-    <a href="#" class="btn btn-pink" id="ctaBottomBtn">Mulai Sesi Foto</a>
-  </div>
-</section>
+  </section>
 
-<footer>© 2026 Snapmomen - Studio foto instan untuk momen tak terlupakan.</footer>
+  <section class="lp-about" id="about">
+    <div class="lp-about-card" data-reveal>
+      <span class="lp-blob lp-blob-top" aria-hidden="true"></span>
+      <span class="lp-blob lp-blob-bottom" aria-hidden="true"></span>
+      <div class="lp-about-art" aria-hidden="true">
+        <img src="assets/landing/about-art.svg" alt="" width="500" height="560">
+      </div>
+      <div class="lp-about-copy">
+        <p class="lp-script-small">About</p>
+        <h2 class="lp-script-title">Snap Moment</h2>
+        <p class="lp-lead">Kami percaya momen terbaik bukan yang dipose, tapi yang dirasakan.</p>
+        <p>Snap Moment hadir untuk mengabadikan momen kecil yang berarti besar. Dari potret santai sampai acara spesial, kami bantu ceritakan lewat foto yang hangat dan natural. Kamu cukup jadi diri sendiri, sisanya biar kami yang tangkap.</p>
+        <div class="lp-about-actions">
+          <a href="#" class="lp-btn lp-btn-sm js-start">Let's start !</a>
+          <a href="#service" class="lp-link">Lihat service &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-service" id="service">
+    <h2 class="lp-title" data-reveal>Service</h2>
+    <p class="lp-sub" data-reveal>Pilih cara terbaik untuk mengabadikan momenmu, booking dulu atau langsung datang.</p>
+    <div class="lp-service-grid">
+      <article data-reveal style="--i:0" class="lp-card">
+        <img class="lp-card-art" src="assets/landing/service-wedding.svg" alt="" width="315" height="236">
+        <span class="lp-tag lp-tag-blue">Booking dulu</span>
+        <h3>Wedding</h3>
+        <p>Dokumentasi hari bahagiamu, dari momen akad sampai tawa para tamu di resepsi, dengan hasil yang hangat dan natural.</p>
+        <a href="#" class="lp-btn lp-btn-sm" data-link="whatsapp" target="_blank" rel="noopener" hidden>Pesan</a>
+      </article>
+      <article data-reveal style="--i:1" class="lp-card">
+        <img class="lp-card-art" src="assets/landing/service-birthday.svg" alt="" width="315" height="236">
+        <span class="lp-tag lp-tag-blue">Booking dulu</span>
+        <h3>Birthday Party</h3>
+        <p>Tiup lilin, tawa, dan kejutan semuanya terabadikan. Pas untuk pesta ulang tahun, dari anak-anak sampai dewasa.</p>
+        <a href="#" class="lp-btn lp-btn-sm" data-link="whatsapp" target="_blank" rel="noopener" hidden>Pesan</a>
+      </article>
+      <article data-reveal style="--i:2" class="lp-card lp-card-dark">
+        <img class="lp-card-art" src="assets/landing/service-fotobox.svg" alt="" width="315" height="236">
+        <span class="lp-tag lp-tag-coral">Langsung datang</span>
+        <h3>Fotobox UNNES</h3>
+        <p>Tanpa booking. Datang saja ke fotobox kami di UNNES, foto bareng teman, dan bawa pulang kenangannya.</p>
+        <a href="#" class="lp-btn lp-btn-sm" data-link="location" target="_blank" rel="noopener" hidden>Lihat lokasi</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="lp-frame" id="frame">
+    <span class="lp-blob lp-blob-corner" aria-hidden="true"></span>
+    <h2 class="lp-title" data-reveal>Frame</h2>
+    <p class="lp-sub" data-reveal>Pilih frame favoritmu. Tiap strip siap diisi momen serumu.</p>
+    <div class="frame-showcase" id="frameShowcase" data-reveal></div>
+  </section>
+
+  <section class="lp-result" id="hasil">
+    <h2 class="lp-title" data-reveal>Hasil Foto</h2>
+    <p class="lp-sub" data-reveal>Sebagian hasil dari Snap Moment, hangat dan apa adanya.</p>
+    <!-- TODO: isi galeri hasil foto nanti (loadGalleryPage di js/landing.js sudah siap). -->
+    <div class="lp-gallery" id="galleryGrid"></div>
+    <button class="lp-btn lp-btn-sm" id="galleryMoreBtn" style="display:none">Lihat Lebih Banyak</button>
+    <a href="#" class="lp-btn js-start">Let's start !</a>
+  </section>
+</main>
+
+<footer class="lp-footer">&copy; 2026 Snap Moment - Studio foto instan untuk momen tak terlupakan.</footer>
 
 <script src="js/config.js"></script>
 <script src="js/api.js"></script>

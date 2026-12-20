@@ -9,12 +9,126 @@ function goToStudio() {
   else location.href = 'login.html?redirect=studio.html';
 }
 
+// Lingkaran di kiri atas jadi avatar akun: huruf awal di dalam lingkaran, nama akun di sampingnya.
+function renderProfile() {
+  const user = getStoredUser();
+  if (!user || !user.username) return;
+  document.getElementById('profileAvatar').textContent = user.username.charAt(0).toUpperCase();
+  document.getElementById('profileName').textContent = user.username;
+}
+
 function setupStartButtons() {
-  ['ctaStartBtn', 'ctaBottomBtn'].forEach((buttonId) => {
-    document.getElementById(buttonId).addEventListener('click', (event) => {
+  document.querySelectorAll('.js-start').forEach((button) => {
+    button.addEventListener('click', (event) => {
       event.preventDefault();
       goToStudio();
     });
+  });
+}
+
+// Isi link sosial media, WhatsApp dan lokasi di sini. Tombol dengan link kosong otomatis disembunyikan.
+const LANDING_LINKS = {
+  instagram: '',
+  tiktok: '',
+  whatsapp: '',
+  location: '',
+};
+
+// Link kosong tidak diklik ke mana-mana, jadi tombol tetap tampil tapi tidak membuka halaman kosong.
+function setupExternalLinks() {
+  document.querySelectorAll('[data-link]').forEach((element) => {
+    const url = LANDING_LINKS[element.dataset.link];
+    if (url) {
+      element.href = url;
+      element.hidden = false;
+      return;
+    }
+    if (element.classList.contains('lp-pill')) {
+      element.addEventListener('click', (event) => event.preventDefault());
+    }
+  });
+}
+
+// ---------- Header menu: tetap tampil saat scroll ----------
+
+const HEADER_SCROLLED_AFTER_PX = 40;
+const ACTIVE_SECTION_MARGIN = '-45% 0px -50% 0px';
+
+function setupStickyHeader() {
+  const header = document.querySelector('.lp-header');
+  let queued = false;
+  const update = () => {
+    queued = false;
+    header.classList.toggle('is-scrolled', window.scrollY > HEADER_SCROLLED_AFTER_PX);
+  };
+  window.addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  }, { passive: true });
+  update();
+}
+
+// Menu yang sesuai dengan bagian yang sedang dilihat diberi garis bawah.
+function highlightActiveNavLink() {
+  if (!('IntersectionObserver' in window)) return;
+  const links = new Map([...document.querySelectorAll('.lp-nav a')].map((link) => [link.getAttribute('href').slice(1), link]));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      links.forEach((link) => link.classList.remove('is-active'));
+      links.get(entry.target.id)?.classList.add('is-active');
+    });
+  }, { rootMargin: ACTIVE_SECTION_MARGIN });
+  links.forEach((_, id) => {
+    const section = document.getElementById(id);
+    if (section) observer.observe(section);
+  });
+}
+
+// ---------- Animasi scroll ----------
+
+const REVEAL_ROOT_MARGIN = '0px 0px -12% 0px';
+
+function revealOnScroll() {
+  const targets = document.querySelectorAll('[data-reveal]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+  document.documentElement.classList.add('lp-js');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: REVEAL_ROOT_MARGIN, threshold: 0.08 });
+  targets.forEach((target) => observer.observe(target));
+}
+
+// Carousel frame bisa digeser dengan mouse (drag) selain scroll biasa dan sentuhan.
+const DRAG_MIN_DISTANCE_PX = 4;
+
+function enableDragScroll(element) {
+  let startX = 0;
+  let startScroll = 0;
+  let dragging = false;
+
+  element.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    dragging = true;
+    startX = event.clientX;
+    startScroll = element.scrollLeft;
+  });
+  window.addEventListener('pointermove', (event) => {
+    if (!dragging) return;
+    const distance = event.clientX - startX;
+    if (Math.abs(distance) > DRAG_MIN_DISTANCE_PX) element.classList.add('is-dragging');
+    element.scrollLeft = startScroll - distance;
+  });
+  window.addEventListener('pointerup', () => {
+    dragging = false;
+    element.classList.remove('is-dragging');
   });
 }
 
@@ -74,8 +188,13 @@ async function renderFrameShowcase() {
 
 document.addEventListener('DOMContentLoaded', () => {
   renderNavActions('#navActions');
+  renderProfile();
   setupStartButtons();
-  document.getElementById('galleryMoreBtn').addEventListener('click', loadGalleryPage);
-  loadGalleryPage();
+  setupExternalLinks();
+  revealOnScroll();
+  setupStickyHeader();
+  highlightActiveNavLink();
+  // TODO: galeri hasil foto dikosongkan dulu. Aktifkan lagi dengan memanggil loadGalleryPage().
   renderFrameShowcase();
+  enableDragScroll(document.getElementById('frameShowcase'));
 });

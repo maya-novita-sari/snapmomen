@@ -1,0 +1,166 @@
+/* Landing page Snap Moment. Dimuat setelah style.css dan hanya berlaku di body.lp */
+.lp{
+  --ink:#3B2A27; --blue:#8BC9D0; --cream:#FFEBDF; --offwhite:#FFF8F2; --coral:#FF7B7B;
+  --script:'Pacifico','Brush Script MT',cursive; --serif:'Bitter',Georgia,serif;
+  --gutter:clamp(16px,4vw,32px);
+  --control-h:42px; /* tinggi tombol header, dipakai juga untuk lingkaran profil */
+  --section-y:clamp(48px,7vw,84px);
+  --radius-card:clamp(24px,3vw,32px);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  background:var(--blue); color:var(--ink); font-family:var(--serif); line-height:1.6;
+  overflow-x:hidden;
+}
+html{scroll-behavior:smooth}
+:root:has(body.lp){font-size:15px}
+.lp section[id]{scroll-margin-top:76px}
+.lp h1,.lp h2,.lp h3{font-family:var(--script); font-weight:400; margin:0}
+.lp a{text-decoration:none}
+.lp img{max-width:100%}
+
+/* ---------- Animasi masuk saat scroll ---------- */
+.lp-js [data-reveal]{opacity:0; transform:translateY(20px);
+  transition:opacity .8s var(--ease), transform .8s var(--ease); transition-delay:calc(var(--i,0) * 90ms)}
+.lp-js [data-reveal].is-visible{opacity:1; transform:none}
+.lp-wordmark{animation:lp-fade-up 1s var(--ease) both}
+@keyframes lp-fade-up{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .lp-wordmark{animation:none}
+  .lp-js [data-reveal]{opacity:1; transform:none; transition:none}
+}
+
+/* ---------- Header ---------- */
+.lp-header{position:fixed; inset:0 0 auto 0; z-index:20; transition:background .3s var(--ease), box-shadow .3s var(--ease), padding .3s var(--ease); display:grid; align-items:center; gap:12px 20px;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); padding:clamp(14px,2.5vw,24px) var(--gutter)}
+.lp-profile{display:flex; align-items:center; gap:14px; color:var(--ink); min-width:0; justify-self:start}
+.lp-logo{display:grid; place-items:center; width:var(--control-h); aspect-ratio:1; border-radius:50%;
+  background:var(--ink); color:var(--cream); font:400 1.15rem var(--script); flex:none}
+.lp-profile-name{font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:min(200px,30vw)}
+.lp-nav{display:flex; gap:clamp(20px,3.4vw,48px); font-weight:700; justify-self:center}
+.lp-nav a{color:var(--ink); padding:6px 2px; background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;
+  transition:background-size .3s var(--ease)}
+.lp-nav a:hover,.lp-nav a.is-active{background-size:100% 2px}
+
+/* Saat di-scroll: header jadi bar tipis supaya menu tetap terlihat */
+.lp-header.is-scrolled{background:rgba(255,248,242,.94); box-shadow:0 4px 18px rgba(59,42,39,.14);
+  padding-top:10px; padding-bottom:10px; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px)}
+.lp .nav-actions{justify-self:end; color:var(--ink); font-weight:600; flex-wrap:wrap; justify-content:flex-end}
+.lp .nav-username{display:none}
+.lp .nav-actions .btn{font-family:var(--serif); box-shadow:none; height:var(--control-h); padding:0 18px}
+.lp .nav-actions .btn-primary{background:var(--coral); color:var(--ink)}
+.lp .nav-actions .btn-outline{border-color:var(--ink); color:var(--ink)}
+
+/* ---------- Tombol ---------- */
+.lp-btn{display:inline-flex; align-items:center; justify-content:center; padding:13px 40px; border:0; cursor:pointer;
+  border-radius:999px; background:var(--coral); color:var(--ink); font:700 1rem var(--serif);
+  box-shadow:0 4px 0 var(--ink); transition:transform .2s var(--ease), box-shadow .2s var(--ease)}
+.lp-btn:hover{transform:translateY(-2px); box-shadow:0 6px 0 var(--ink)}
+.lp-btn:active{transform:translateY(2px); box-shadow:0 2px 0 var(--ink)}
+.lp-btn-sm{padding:10px 26px; font-size:.92rem}
+.lp-btn[hidden]{display:none}
+.lp-link{color:var(--ink); font-weight:700; border-bottom:2px solid var(--ink)}
+
+/* ---------- Home ---------- */
+.lp-hero{position:relative; min-height:max(560px,100svh); display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:clamp(28px,4vw,44px);
+  padding:clamp(110px,12vw,130px) var(--gutter) 100px; overflow:hidden;
+  background-color:var(--blue);
+  background-image:linear-gradient(90deg,
+    var(--offwhite) 0 12px, var(--blue) 12px 23px, var(--cream) 23px 158px, var(--blue) 158px 169px,
+    var(--offwhite) 169px 181px, var(--blue) 181px 330px);
+  background-size:330px 100%; background-position:60px 0}
+.lp-wordmark{width:min(640px,88%); line-height:0}
+.lp-wordmark img{width:100%; height:auto; display:block}
+.lp-follow{position:absolute; right:var(--gutter); bottom:clamp(20px,3vw,36px); display:flex; align-items:center;
+  gap:12px; flex-wrap:wrap; justify-content:flex-end}
+.lp-follow-label{font-family:var(--script); font-size:1.15rem}
+.lp-pill{display:inline-flex; align-items:center; gap:10px; padding:12px 18px; border-radius:999px;
+  background:var(--ink); color:var(--cream); font-weight:700; font-size:.95rem; transition:transform .2s var(--ease)}
+.lp-pill:hover{transform:translateY(-2px)}
+.lp-pill img{display:block}
+
+/* ---------- About ---------- */
+.lp-about{padding:var(--section-y) var(--gutter) calc(var(--section-y) * .6)}
+.lp-about-card{position:relative; max-width:1040px; margin:0 auto; background:var(--cream); overflow:hidden;
+  border-radius:clamp(36px,5.5vw,72px); padding:clamp(40px,5vw,56px) clamp(22px,4.5vw,52px);
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,4vw,40px); align-items:center}
+.lp-blob{position:absolute; border-radius:50%; pointer-events:none}
+.lp-blob-top{width:clamp(110px,18vw,220px); aspect-ratio:1; left:calc(clamp(110px,18vw,220px) * -.4); top:calc(clamp(110px,18vw,220px) * -.4); background:var(--ink)}
+.lp-blob-bottom{width:clamp(100px,15vw,190px); aspect-ratio:1; right:calc(clamp(100px,15vw,190px) * -.15); bottom:calc(clamp(100px,15vw,190px) * -.5); background:var(--blue)}
+.lp-about-art{position:relative; width:min(400px,100%); aspect-ratio:500/560; justify-self:center}
+.lp-about-art img{position:relative; width:100%; height:100%; display:block}
+.lp-about-copy{position:relative; max-width:460px}
+.lp-script-small{font-family:var(--script); font-size:clamp(1.15rem,2vw,1.4rem); margin:0 0 2px 6px}
+.lp-script-title{font-size:clamp(2rem,4.2vw,3.2rem); line-height:1.3; margin-bottom:14px}
+.lp-lead{font-weight:700; font-size:clamp(1rem,1.4vw,1.08rem); margin:0 0 8px}
+.lp-about-copy p{margin:0 0 14px}
+.lp-about-actions{display:flex; align-items:center; gap:12px 26px; flex-wrap:wrap; margin-top:22px}
+
+/* ---------- Service ---------- */
+.lp-service{padding:calc(var(--section-y) * .6) var(--gutter) var(--section-y)}
+.lp-title{font-size:clamp(2rem,4.8vw,3.4rem); text-align:center; line-height:1.2}
+.lp-sub{text-align:center; max-width:500px; margin:10px auto clamp(28px,4vw,40px); font-size:clamp(.92rem,1.3vw,1rem)}
+.lp-service-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2.5vw,28px); max-width:960px; margin:0 auto}
+.lp-card{background:var(--cream); border-radius:var(--radius-card); padding:16px 16px 24px; display:flex; flex-direction:column; align-items:flex-start}
+.lp-card-art{width:100%; height:auto; border-radius:22px; display:block; margin-bottom:16px}
+.lp-card h3{font-size:clamp(1.25rem,1.9vw,1.5rem); line-height:1.3; margin:10px 0 6px}
+.lp-card p{margin:0 0 16px; flex:1; font-size:.95rem}
+.lp-card .lp-btn{margin-top:auto}
+.lp-tag{display:inline-block; padding:4px 14px; border-radius:999px; font-weight:700; font-size:.78rem}
+.lp-tag-blue{background:var(--blue)}
+.lp-tag-coral{background:var(--coral)}
+.lp-card-dark{background:var(--ink); color:var(--cream)}
+
+/* ---------- Frame ---------- */
+.lp-frame{position:relative; padding:var(--section-y) 0; background:var(--cream); overflow:hidden}
+.lp-blob-corner{width:clamp(110px,16vw,220px); aspect-ratio:1; left:calc(clamp(110px,16vw,220px) * -.45); top:calc(clamp(110px,16vw,220px) * -.5); background:var(--ink)}
+.lp-frame .lp-title,.lp-frame .lp-sub{position:relative; padding:0 var(--gutter)}
+.lp-frame .frame-showcase{display:flex; gap:clamp(16px,3vw,28px); overflow-x:auto; scroll-snap-type:x proximity;
+  padding:20px max(var(--gutter),calc((100% - 960px)/2)) 26px; scrollbar-width:none; cursor:grab;
+  -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain}
+.lp-frame .frame-showcase::-webkit-scrollbar{display:none}
+.lp-frame .frame-showcase.is-dragging{cursor:grabbing; scroll-snap-type:none; user-select:none}
+.lp-frame .frame-card{flex:0 0 clamp(150px,20vw,210px); background:transparent; box-shadow:none; padding:0; text-align:center;
+  scroll-snap-align:center}
+.lp-frame .frame-card:nth-child(odd){transform:rotate(-2deg)}
+.lp-frame .frame-card:nth-child(even){transform:rotate(2deg)}
+.lp-frame .frame-card .swatch{width:100%; height:auto; aspect-ratio:2/3; object-fit:contain; margin:0 0 12px; border-radius:0;
+  pointer-events:none; -webkit-user-drag:none}
+.lp-frame .frame-card > div{font-family:var(--script); font-size:1.05rem; font-weight:400}
+
+/* ---------- Hasil Foto ---------- */
+.lp-result{background:var(--blue); border-radius:clamp(48px,8vw,100px) clamp(48px,8vw,100px) 0 0;
+  padding:var(--section-y) var(--gutter); text-align:center; display:flex; flex-direction:column; align-items:center}
+.lp-result .lp-sub{margin-bottom:clamp(28px,4vw,40px)}
+.lp-gallery:empty{display:none}
+.lp-gallery{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr)); gap:18px; width:min(960px,100%); margin-bottom:32px}
+.lp-gallery img{width:100%; aspect-ratio:2/3; object-fit:contain; border-radius:24px; background:var(--cream)}
+
+.lp-footer{background:var(--blue); text-align:center; padding:0 var(--gutter) 36px; font-size:.85rem; opacity:.85}
+
+/* ---------- Tablet ---------- */
+@media(max-width:960px){
+  .lp-header{grid-template-columns:minmax(0,1fr) auto}
+  .lp-nav{grid-column:1 / -1; grid-row:2; justify-self:center}
+  .lp-header.is-scrolled{grid-template-columns:minmax(0,1fr)}
+  .lp-header.is-scrolled .lp-profile,.lp-header.is-scrolled .nav-actions{display:none}
+  .lp-header.is-scrolled .lp-nav{grid-row:1}
+  .lp-hero{padding-top:150px}
+  .lp-about-card{grid-template-columns:minmax(0,1fr)}
+  .lp-about-copy{max-width:none}
+  .lp-service-grid{grid-template-columns:minmax(0,1fr); max-width:420px}
+}
+
+/* ---------- HP ---------- */
+@media(max-width:640px){
+  .lp-header{grid-template-columns:auto minmax(0,1fr); gap:8px 12px}
+  .lp-nav{gap:6px 18px; flex-wrap:wrap; justify-content:center; font-size:.92rem}
+  .lp-hero{padding-top:140px; padding-bottom:40px}
+  .lp-follow{position:static; justify-content:center; margin-top:8px}
+  .lp-btn{padding:14px 40px}
+  .lp-about-actions{justify-content:flex-start}
+}
+@media(max-width:380px){
+  .lp-profile-name{display:none}
+  .lp .nav-actions .btn{padding:0 12px}
+}
