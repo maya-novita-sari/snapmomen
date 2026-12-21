@@ -87,11 +87,13 @@ html{scroll-behavior:smooth}
 .lp-blob{position:absolute; border-radius:50%; pointer-events:none}
 .lp-blob-top{width:clamp(110px,18vw,220px); aspect-ratio:1; left:calc(clamp(110px,18vw,220px) * -.4); top:calc(clamp(110px,18vw,220px) * -.4); background:var(--ink)}
 .lp-blob-bottom{width:clamp(100px,15vw,190px); aspect-ratio:1; right:calc(clamp(100px,15vw,190px) * -.15); bottom:calc(clamp(100px,15vw,190px) * -.5); background:var(--blue)}
-.lp-about-art{position:relative; width:min(400px,100%); aspect-ratio:500/560; justify-self:center}
+.lp-about-art{position:relative; width:min(400px,100%); aspect-ratio:500/560; justify-self:center; container-type:inline-size}
 .lp-about-art img{position:relative; width:100%; height:100%; display:block}
+.lp-polaroid-caption{position:absolute; left:71.2%; top:95.4%; transform:translate(-50%,-50%) rotate(4.5deg);
+  font:400 4.8cqw/1 var(--script); color:var(--ink); white-space:nowrap}
 .lp-about-copy{position:relative; max-width:460px}
 .lp-script-small{font-family:var(--script); font-size:clamp(1.15rem,2vw,1.4rem); margin:0 0 2px 6px}
-.lp-script-title{font-size:clamp(2rem,4.2vw,3.2rem); line-height:1.3; margin-bottom:14px}
+.lp .lp-script-title{position:relative; top:-6px; font-size:clamp(2rem,4.2vw,3.2rem); line-height:1.3; margin-bottom:20px}
 .lp-lead{font-weight:700; font-size:clamp(1rem,1.4vw,1.08rem); margin:0 0 8px}
 .lp-about-copy p{margin:0 0 14px}
 .lp-about-actions{display:flex; align-items:center; gap:12px 26px; flex-wrap:wrap; margin-top:22px}
