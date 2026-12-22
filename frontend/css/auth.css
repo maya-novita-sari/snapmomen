@@ -1,0 +1,98 @@
+/* Halaman Masuk dan Daftar. Berdiri sendiri, tidak memakai style.css. */
+:root{
+  --ink:#3B2A27;
+  --blue:#8BC9D0;
+  --cream:#FFEBDF;
+  --offwhite:#FFF8F2;
+  --coral:#FF7B7B;
+  --muted:#806E67;
+  --danger:#B42318;
+  --stripe:56px;
+  --font-script:'Pacifico',cursive;
+  --font-serif:'Bitter',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body.auth{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font-serif);font-size:16px;line-height:1.5}
+.auth a{color:inherit}
+
+.auth-page{display:grid;grid-template-columns:43.75% minmax(0,1fr);min-height:100vh;min-height:100svh}
+
+/* Panel kiri bergaris */
+.auth-art{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:48px 24px;text-align:center;overflow:hidden;
+  background-image:repeating-linear-gradient(90deg,var(--art-base) 0 var(--stripe),var(--art-stripe) var(--stripe) calc(var(--stripe) * 2));
+}
+.auth-daftar .auth-art{--art-base:var(--cream);--art-stripe:var(--blue)}
+.auth-masuk .auth-art{--art-base:var(--blue);--art-stripe:var(--cream)}
+
+.auth-wordmark{margin:0;font-family:var(--font-script);font-weight:400;font-size:clamp(64px,8.6vw,118px);line-height:1}
+.auth-wordmark span{display:block}
+.auth-wordmark-snap{font-size:.46em;transform:rotate(-6deg);margin-bottom:-.12em}
+.auth-tagline{margin:20px 0 0;font-size:clamp(15px,1.4vw,18px);font-weight:500;max-width:22em}
+
+/* Panel kanan */
+.auth-panel{display:flex;flex-direction:column;padding:clamp(24px,4vw,56px);min-width:0}
+.auth-back{align-self:flex-start;font-size:15px;font-weight:700;text-decoration:none;padding:6px 0}
+.auth-back:hover,.auth-back:focus-visible{text-decoration:underline}
+.auth-card{width:100%;max-width:400px;margin:auto;padding:32px 0}
+
+.auth-title{margin:0 0 8px;font-family:var(--font-script);font-weight:400;font-size:clamp(44px,5vw,64px);line-height:1.15}
+.auth-sub{margin:0 0 32px;font-size:17px}
+
+.auth-field{margin-bottom:22px}
+.auth-field label{display:block;margin-bottom:8px;font-size:14px;font-weight:700}
+.auth-input-wrap{position:relative}
+.auth-field input{
+  width:100%;height:50px;padding:0 20px;border:2px solid var(--ink);border-radius:14px;
+  background:var(--offwhite);color:var(--ink);font:inherit;font-size:16px;
+}
+.auth-field input::placeholder{color:var(--muted)}
+.auth-field input:focus{outline:3px solid var(--blue);outline-offset:2px}
+.auth-input-wrap input{padding-right:56px}
+
+.auth-eye{
+  position:absolute;top:50%;right:12px;transform:translateY(-50%);
+  width:36px;height:36px;padding:0;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.auth-eye:focus-visible{outline:3px solid var(--blue)}
+.auth-eye svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.auth-eye .eye-slash{display:none}
+.auth-eye[aria-pressed="true"] .eye-slash{display:block}
+
+.auth-error{min-height:1.4em;margin:-6px 0 14px;font-size:14px;font-weight:600;color:var(--danger)}
+
+.auth-submit{
+  display:block;width:100%;height:56px;border:2px solid var(--ink);border-radius:28px;
+  background:var(--coral);color:var(--ink);font:inherit;font-size:18px;font-weight:700;cursor:pointer;
+  box-shadow:0 5px 0 var(--ink);transition:transform .12s ease,box-shadow .12s ease;
+}
+.auth-submit:hover{transform:translateY(1px);box-shadow:0 4px 0 var(--ink)}
+.auth-submit:active{transform:translateY(5px);box-shadow:0 0 0 var(--ink)}
+.auth-submit:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.auth-submit:disabled{opacity:.7;cursor:progress;transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+
+.auth-switch{margin:32px 0 0;text-align:center;font-size:15px}
+.auth-switch a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+/* Tablet dan HP: panel kiri jadi spanduk di atas */
+@media (max-width:860px){
+  .auth-page{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .auth-art{padding:28px 20px 32px}
+  .auth-wordmark{font-size:clamp(52px,16vw,84px)}
+  .auth-tagline{margin-top:12px;font-size:15px}
+  .auth-panel{padding:20px 22px 36px}
+  .auth-card{padding:16px 0 8px;margin:0 auto}
+  .auth-back{margin-bottom:8px}
+  .auth-sub{margin-bottom:24px}
+  .auth-field{margin-bottom:18px}
+}
+@media (max-width:380px){
+  :root{--stripe:40px}
+  .auth-sub{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .auth-submit{transition:none}
+}

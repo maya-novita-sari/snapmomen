@@ -5,52 +5,71 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Masuk - Snapmomen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;700&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/auth.css">
 </head>
-<body>
-<div class="doodles"></div>
-<div class="auth-wrap">
-  <div class="auth-card">
-    <h2>Selamat Datang</h2>
-    <div class="field">
-      <label>Username</label>
-      <input type="text" id="username" placeholder="Masukkan username">
+<body class="auth auth-masuk">
+<main class="auth-page">
+  <aside class="auth-art" aria-hidden="true">
+    <p class="auth-wordmark"><span class="auth-wordmark-snap">Snap</span><span>Moment</span></p>
+    <p class="auth-tagline">Abadikan momen kecil yang berarti besar.</p>
+  </aside>
+
+  <section class="auth-panel">
+    <a class="auth-back" href="index.html">&larr; Kembali</a>
+    <div class="auth-card">
+      <h1 class="auth-title">Masuk</h1>
+      <p class="auth-sub">Selamat datang kembali. Lanjutkan ke akunmu.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="auth-field">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="Masukkan username" autocomplete="username" autocapitalize="none" spellcheck="false">
+        </div>
+        <div class="auth-field">
+          <label for="password">Kata sandi</label>
+          <div class="auth-input-wrap">
+            <input type="password" id="password" name="password" placeholder="Masukkan kata sandi" autocomplete="current-password">
+            <button type="button" class="auth-eye" data-target="password" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="M4 4l16 16"/></svg></button>
+          </div>
+        </div>
+        <div class="auth-error" id="errText" role="alert"></div>
+        <button type="submit" class="auth-submit" id="loginBtn">Masuk</button>
+      </form>
+
+      <p class="auth-switch">Belum punya akun? <a href="register.html">Daftar</a></p>
     </div>
-    <div class="field">
-      <label>Password</label>
-      <input type="password" id="password" placeholder="Masukkan password">
-    </div>
-    <div class="error-text" id="errText"></div>
-    <button class="btn btn-primary" style="width:100%" id="loginBtn">Masuk</button>
-    <p class="auth-foot">Belum punya akun? <a href="register.html">Daftar di sini</a></p>
-    <p class="auth-foot"><a href="index.html">Kembali ke beranda</a></p>
-  </div>
-</div>
+  </section>
+</main>
 
 <script src="js/config.js"></script>
 <script src="js/api.js"></script>
 <script src="js/app.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/auth-page.js"></script>
 <script>
-  const redirectTarget = new URLSearchParams(location.search).get('redirect') || 'index.html';
+  const LOGIN_LABEL = 'Masuk';
+  const redirectTarget = getSafeRedirectTarget('index.html');
 
-  document.getElementById('loginBtn').addEventListener('click', doLogin);
-  document.getElementById('password').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
+  document.getElementById('loginForm').addEventListener('submit', handleLoginSubmit);
 
-  async function doLogin() {
+  async function handleLoginSubmit(event) {
+    event.preventDefault();
     const username = document.getElementById('username').value.trim();
     const password = document.getElementById('password').value;
-    const errText = document.getElementById('errText');
-    errText.textContent = '';
+    const button = document.getElementById('loginBtn');
+    showFormError('');
 
-    if (!username || !password) { errText.textContent = 'Isi username dan password.'; return; }
+    if (!username || !password) { showFormError('Isi username dan kata sandi.'); return; }
 
+    setSubmitting(button, true, LOGIN_LABEL);
     try {
       const user = await loginUser(username, password);
       location.href = user.role === 'admin' ? 'dashboard-admin.html' : redirectTarget;
     } catch (err) {
-      errText.textContent = err.message || 'Login gagal.';
+      showFormError(err.message || 'Login gagal.');
+      setSubmitting(button, false, LOGIN_LABEL);
     }
   }
 </script>
