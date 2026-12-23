@@ -8,6 +8,11 @@
   --muted:#806E67;
   --danger:#B42318;
   --stripe:56px;
+  --field-h:50px;
+  --field-gap:22px;
+  --button-h:56px;
+  --title-size:64px;
+  --block-gap:32px;
   --font-script:'Pacifico',cursive;
   --font-serif:'Bitter',Georgia,serif;
 }
@@ -27,7 +32,7 @@ body.auth{margin:0;background:var(--cream);color:var(--ink);font-family:var(--fo
 .auth-daftar .auth-art{--art-base:var(--cream);--art-stripe:var(--blue)}
 .auth-masuk .auth-art{--art-base:var(--blue);--art-stripe:var(--cream)}
 
-.auth-wordmark{margin:0;font-family:var(--font-script);font-weight:400;font-size:clamp(64px,8.6vw,118px);line-height:1}
+.auth-wordmark{margin:0;font-family:var(--font-script);font-weight:400;font-size:clamp(56px,min(8.6vw,17vh),118px);line-height:1}
 .auth-wordmark span{display:block}
 .auth-wordmark-snap{font-size:.46em;transform:rotate(-6deg);margin-bottom:-.12em}
 .auth-tagline{margin:20px 0 0;font-size:clamp(15px,1.4vw,18px);font-weight:500;max-width:22em}
@@ -38,14 +43,14 @@ body.auth{margin:0;background:var(--cream);color:var(--ink);font-family:var(--fo
 .auth-back:hover,.auth-back:focus-visible{text-decoration:underline}
 .auth-card{width:100%;max-width:400px;margin:auto;padding:32px 0}
 
-.auth-title{margin:0 0 8px;font-family:var(--font-script);font-weight:400;font-size:clamp(44px,5vw,64px);line-height:1.15}
-.auth-sub{margin:0 0 32px;font-size:17px}
+.auth-title{margin:0 0 8px;font-family:var(--font-script);font-weight:400;font-size:min(var(--title-size),6vw);line-height:1.15}
+.auth-sub{margin:0 0 var(--block-gap);font-size:17px}
 
-.auth-field{margin-bottom:22px}
+.auth-field{margin-bottom:var(--field-gap)}
 .auth-field label{display:block;margin-bottom:8px;font-size:14px;font-weight:700}
 .auth-input-wrap{position:relative}
 .auth-field input{
-  width:100%;height:50px;padding:0 20px;border:2px solid var(--ink);border-radius:14px;
+  width:100%;height:var(--field-h);padding:0 20px;border:2px solid var(--ink);border-radius:14px;
   background:var(--offwhite);color:var(--ink);font:inherit;font-size:16px;
 }
 .auth-field input::placeholder{color:var(--muted)}
@@ -62,10 +67,10 @@ body.auth{margin:0;background:var(--cream);color:var(--ink);font-family:var(--fo
 .auth-eye .eye-slash{display:none}
 .auth-eye[aria-pressed="true"] .eye-slash{display:block}
 
-.auth-error{min-height:1.4em;margin:-6px 0 14px;font-size:14px;font-weight:600;color:var(--danger)}
+.auth-error{min-height:1.4em;margin:-6px 0 var(--field-gap);font-size:14px;font-weight:600;color:var(--danger)}
 
 .auth-submit{
-  display:block;width:100%;height:56px;border:2px solid var(--ink);border-radius:28px;
+  display:block;width:100%;height:var(--button-h);border:2px solid var(--ink);border-radius:999px;
   background:var(--coral);color:var(--ink);font:inherit;font-size:18px;font-weight:700;cursor:pointer;
   box-shadow:0 5px 0 var(--ink);transition:transform .12s ease,box-shadow .12s ease;
 }
@@ -74,13 +79,33 @@ body.auth{margin:0;background:var(--cream);color:var(--ink);font-family:var(--fo
 .auth-submit:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .auth-submit:disabled{opacity:.7;cursor:progress;transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
 
-.auth-switch{margin:32px 0 0;text-align:center;font-size:15px}
+.auth-switch{margin:var(--block-gap) 0 0;text-align:center;font-size:15px}
 .auth-switch a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
 
-/* Tablet dan HP: panel kiri jadi spanduk di atas */
-@media (max-width:860px){
+/* Laptop dan tablet: seluruh form pas di satu layar, ukuran mengikuti tinggi layar */
+@media (min-width:601px){
+  :root{
+    --field-h:clamp(40px,6.2vh,50px);
+    --field-gap:clamp(10px,2.2vh,22px);
+    --button-h:clamp(44px,6.8vh,56px);
+    --title-size:clamp(36px,6.6vh,64px);
+    --block-gap:clamp(14px,3vh,32px);
+  }
+  .auth-panel{padding-block:clamp(16px,3.5vh,56px)}
+  .auth-card{padding:clamp(4px,2vh,32px) 0}
+  .auth-sub{font-size:clamp(15px,2.2vh,17px)}
+  .auth-field label{margin-bottom:clamp(4px,1vh,8px)}
+}
+@media (min-width:601px) and (max-width:860px){
+  .auth-art{padding-inline:16px}
+  .auth-tagline{font-size:15px}
+}
+
+/* HP: panel kiri jadi spanduk di atas, halaman boleh di-scroll */
+@media (max-width:600px){
   .auth-page{grid-template-columns:1fr;grid-template-rows:auto 1fr}
   .auth-art{padding:28px 20px 32px}
+  :root{--title-size:48px}
   .auth-wordmark{font-size:clamp(52px,16vw,84px)}
   .auth-tagline{margin-top:12px;font-size:15px}
   .auth-panel{padding:20px 22px 36px}
