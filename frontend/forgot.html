@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lupa Kata Sandi - Snapmomen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;700&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth auth-masuk">
+<main class="auth-page">
+  <aside class="auth-art" aria-hidden="true">
+    <p class="auth-wordmark"><span class="auth-wordmark-snap">Snap</span><span>Moment</span></p>
+    <p class="auth-tagline">Abadikan momen kecil yang berarti besar.</p>
+  </aside>
+
+  <section class="auth-panel">
+    <a class="auth-back" href="login.html">&larr; Kembali</a>
+    <div class="auth-card">
+      <h1 class="auth-title">Lupa sandi?</h1>
+      <p class="auth-sub">Masukkan email akunmu. Kami kirim tautan untuk membuat kata sandi baru.</p>
+
+      <form id="forgotForm" novalidate>
+        <div class="auth-field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="nama@email.com" autocomplete="email">
+        </div>
+        <div class="auth-error" id="errText" role="alert"></div>
+        <button type="submit" class="auth-submit" id="forgotBtn">Kirim tautan</button>
+      </form>
+
+      <p class="auth-note" id="sentNote" role="status" hidden></p>
+      <p class="auth-switch">Ingat kata sandi? <a href="login.html">Masuk</a></p>
+    </div>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth-page.js"></script>
+<script src="js/password-reset.js"></script>
+<script>
+  const FORGOT_LABEL = 'Kirim tautan';
+  const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  document.getElementById('forgotForm').addEventListener('submit', handleForgotSubmit);
+
+  async function handleForgotSubmit(event) {
+    event.preventDefault();
+    const email = document.getElementById('email').value.trim();
+    const button = document.getElementById('forgotBtn');
+    showFormError('');
+
+    if (!EMAIL_PATTERN.test(email)) { showFormError('Masukkan alamat email yang valid.'); return; }
+
+    setSubmitting(button, true, FORGOT_LABEL);
+    try {
+      const result = await requestPasswordReset(email);
+      showSentNote(result.message);
+    } catch (err) {
+      showFormError(err.message || 'Gagal mengirim tautan.');
+    }
+    setSubmitting(button, false, FORGOT_LABEL);
+  }
+
+  function showSentNote(message) {
+    const note = document.getElementById('sentNote');
+    note.textContent = (message || 'Tautan sudah dikirim.') + ' Cek juga folder spam.';
+    note.hidden = false;
+  }
+</script>
+</body>
+</html>

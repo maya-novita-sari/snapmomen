@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kata Sandi Baru - Snapmomen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;700&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth auth-masuk">
+<main class="auth-page">
+  <aside class="auth-art" aria-hidden="true">
+    <p class="auth-wordmark"><span class="auth-wordmark-snap">Snap</span><span>Moment</span></p>
+    <p class="auth-tagline">Abadikan momen kecil yang berarti besar.</p>
+  </aside>
+
+  <section class="auth-panel">
+    <a class="auth-back" href="login.html">&larr; Kembali</a>
+    <div class="auth-card">
+      <h1 class="auth-title">Sandi baru</h1>
+      <p class="auth-sub">Buat kata sandi baru untuk akunmu.</p>
+
+      <form id="resetForm" novalidate>
+        <div class="auth-field">
+          <label for="password">Kata sandi baru</label>
+          <div class="auth-input-wrap">
+            <input type="password" id="password" name="password" placeholder="Minimal 4 karakter" autocomplete="new-password">
+            <button type="button" class="auth-eye" data-target="password" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="M4 4l16 16"/></svg></button>
+          </div>
+        </div>
+        <div class="auth-field">
+          <label for="password2">Ulangi kata sandi</label>
+          <input type="password" id="password2" name="password2" placeholder="Ulangi kata sandi" autocomplete="new-password">
+        </div>
+        <div class="auth-error" id="errText" role="alert"></div>
+        <button type="submit" class="auth-submit" id="resetBtn">Simpan kata sandi</button>
+      </form>
+
+      <p class="auth-note" id="doneNote" role="status" hidden>Kata sandi berhasil diganti. Mengarahkan ke halaman masuk...</p>
+      <p class="auth-switch">Tautan bermasalah? <a href="forgot.html">Minta tautan baru</a></p>
+    </div>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth-page.js"></script>
+<script src="js/password-reset.js"></script>
+<script>
+  const RESET_LABEL = 'Simpan kata sandi';
+  const REDIRECT_DELAY_MS = 1800;
+  const resetToken = new URLSearchParams(location.search).get('token') || '';
+
+  document.getElementById('resetForm').addEventListener('submit', handleResetSubmit);
+  if (!resetToken) showFormError('Tautan tidak lengkap. Minta tautan baru.');
+
+  async function handleResetSubmit(event) {
+    event.preventDefault();
+    const password = document.getElementById('password').value;
+    const password2 = document.getElementById('password2').value;
+    const button = document.getElementById('resetBtn');
+    showFormError('');
+
+    if (!resetToken) { showFormError('Tautan tidak lengkap. Minta tautan baru.'); return; }
+    if (!password) { showFormError('Isi kata sandi baru.'); return; }
+    if (password !== password2) { showFormError('Konfirmasi kata sandi tidak sama.'); return; }
+
+    setSubmitting(button, true, RESET_LABEL);
+    try {
+      await resetPassword(resetToken, password);
+      showDone();
+    } catch (err) {
+      showFormError(err.message || 'Gagal mengganti kata sandi.');
+      setSubmitting(button, false, RESET_LABEL);
+    }
+  }
+
+  function showDone() {
+    document.getElementById('resetForm').hidden = true;
+    document.getElementById('doneNote').hidden = false;
+    setTimeout(() => { location.href = 'login.html'; }, REDIRECT_DELAY_MS);
+  }
+</script>
+</body>
+</html>

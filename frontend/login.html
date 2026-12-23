@@ -28,7 +28,10 @@
           <input type="text" id="username" name="username" placeholder="Masukkan username" autocomplete="username" autocapitalize="none" spellcheck="false">
         </div>
         <div class="auth-field">
-          <label for="password">Kata sandi</label>
+          <div class="auth-label-row">
+            <label for="password">Kata sandi</label>
+            <a class="auth-small-link" href="forgot.html">Lupa kata sandi?</a>
+          </div>
           <div class="auth-input-wrap">
             <input type="password" id="password" name="password" placeholder="Masukkan kata sandi" autocomplete="current-password">
             <button type="button" class="auth-eye" data-target="password" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="M4 4l16 16"/></svg></button>

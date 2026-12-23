@@ -82,6 +82,13 @@ body.auth{margin:0;background:var(--cream);color:var(--ink);font-family:var(--fo
 .auth-switch{margin:var(--block-gap) 0 0;text-align:center;font-size:15px}
 .auth-switch a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
 
+/* Tautan lupa sandi dan pesan sukses */
+.auth-label-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
+.auth-label-row label{margin-bottom:0}
+.auth-small-link{font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.auth-note{margin:var(--field-gap) 0 0;padding:14px 18px;border:2px solid var(--ink);border-radius:14px;background:var(--offwhite);font-size:15px}
+.auth-note[hidden],.auth-card form[hidden]{display:none}
+
 /* Laptop dan tablet: seluruh form pas di satu layar, ukuran mengikuti tinggi layar */
 @media (min-width:601px){
   :root{
