@@ -5,48 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Premium - Snapmomen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/premium.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;700&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/auth.css">
 </head>
-<body>
-<div class="doodles"></div>
-<header class="topbar">
-  <div class="brand">Snap<span>momen</span></div>
-  <div class="nav-actions" id="navActions"></div>
-</header>
+<body class="auth">
+<main class="auth-page">
+  <aside class="auth-art" aria-hidden="true">
+    <p class="auth-wordmark"><span class="auth-wordmark-snap">Snap</span><span>Moment</span></p>
+    <p class="auth-tagline">Abadikan momen kecil yang berarti besar.</p>
+  </aside>
 
-<div class="premium-wrap">
-  <div class="premium-card">
-    <div class="premium-crown"></div>
-    <h2 style="margin:6px 0">Snapmomen Premium</h2>
+  <section class="auth-panel">
+    <a class="auth-back" href="studio.html">&larr; Kembali</a>
+    <div class="auth-card auth-card--wide">
 
-    <div id="notPremiumBox">
-      <p style="opacity:.75">Buka semua bingkai eksklusif dengan kode premium dari admin.</p>
-      <a href="#" id="waBtn" target="_blank" class="btn btn-primary" style="width:100%;margin-bottom:16px">Chat Admin di WhatsApp</a>
+      <div id="notPremiumBox" hidden>
+        <span class="auth-pill">PREMIUM</span>
+        <h1 class="auth-title auth-title--two">Snapmomen<br>Premium</h1>
+        <p class="auth-sub">Buka semua bingkai eksklusif dengan kode premium dari admin.</p>
 
-      <div class="redeem-box">
-        <label>Sudah punya kode? Masukkan kode premium</label>
-        <input type="text" id="codeInput" placeholder="SNAP-XXXXXX" style="text-transform:uppercase">
-        <div class="error-text" id="redeemError"></div>
-        <button class="btn btn-pink" style="width:100%" id="redeemBtn">Redeem</button>
+        <a class="auth-submit auth-submit--link" id="waBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Chat Admin di WhatsApp</span></a>
+
+        <form class="auth-redeem" id="redeemForm" novalidate>
+          <label class="auth-label-strong" for="codeInput">Sudah punya kode?</label>
+          <div class="auth-field">
+            <input type="text" id="codeInput" placeholder="Masukkan kode premium" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          </div>
+          <div class="auth-error" id="errText" role="alert"></div>
+          <button type="submit" class="auth-submit auth-submit--blue" id="redeemBtn">Redeem</button>
+        </form>
       </div>
-      <a href="studio.html" class="btn btn-outline" style="width:100%;margin-top:20px">Kembali ke Studio</a>
-    </div>
 
-    <div id="premiumBox" style="display:none">
-      <span class="status-pill active">Premium Aktif</span>
-      <div class="premium-countdown" id="premiumCountdown">-</div>
-      <div class="premium-expiry">Berlaku sampai <span id="premiumExpiry">-</span></div>
-      <a href="studio.html" class="btn btn-primary" style="width:100%;margin-top:20px">Kembali ke Studio</a>
+      <div id="premiumBox" hidden>
+        <span class="auth-pill">PREMIUM AKTIF</span>
+        <h1 class="auth-title auth-title--two">Kamu sudah<br>Premium</h1>
+        <p class="auth-countdown" id="premiumCountdown">-</p>
+        <p class="auth-expiry">Berlaku sampai <span id="premiumExpiry">-</span></p>
+        <a class="auth-submit auth-submit--link" href="studio.html">Kembali ke Studio</a>
+      </div>
+
     </div>
-  </div>
-</div>
+  </section>
+</main>
 
 <script src="js/config.js"></script>
 <script src="js/api.js"></script>
 <script src="js/app.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/auth-page.js"></script>
 <script src="js/premium.js"></script>
 </body>
 </html>

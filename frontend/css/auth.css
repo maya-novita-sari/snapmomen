@@ -27,10 +27,8 @@ body.auth{margin:0;background:var(--cream);color:var(--ink);font-family:var(--fo
 .auth-art{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:48px 24px;text-align:center;overflow:hidden;
-  background-image:repeating-linear-gradient(90deg,var(--art-base) 0 var(--stripe),var(--art-stripe) var(--stripe) calc(var(--stripe) * 2));
+  background-image:repeating-linear-gradient(90deg,var(--cream) 0 var(--stripe),var(--blue) var(--stripe) calc(var(--stripe) * 2));
 }
-.auth-daftar .auth-art{--art-base:var(--cream);--art-stripe:var(--blue)}
-.auth-masuk .auth-art{--art-base:var(--blue);--art-stripe:var(--cream)}
 
 .auth-wordmark{margin:0;font-family:var(--font-script);font-weight:400;font-size:clamp(56px,min(8.6vw,17vh),118px);line-height:1}
 .auth-wordmark span{display:block}
@@ -88,6 +86,22 @@ body.auth{margin:0;background:var(--cream);color:var(--ink);font-family:var(--fo
 .auth-small-link{font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .auth-note{margin:var(--field-gap) 0 0;padding:14px 18px;border:2px solid var(--ink);border-radius:14px;background:var(--offwhite);font-size:15px}
 .auth-note[hidden],.auth-card form[hidden]{display:none}
+
+/* Halaman premium */
+[hidden]{display:none !important}
+.auth-card--wide{max-width:440px}
+.auth-pill{display:inline-block;margin-bottom:clamp(8px,2vh,18px);padding:6px 18px;border-radius:999px;background:var(--ink);color:var(--cream);font-size:13px;font-weight:700;letter-spacing:2px}
+.auth-title--two{font-size:min(calc(var(--title-size) * .92),9vw);line-height:1.1}
+.auth-submit--link{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.auth-submit--link svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.auth-submit--blue{background:var(--blue)}
+.auth-redeem{margin-top:clamp(18px,4vh,40px)}
+.auth-label-strong{display:block;margin-bottom:clamp(6px,1.4vh,12px);font-size:18px;font-weight:700}
+.auth-countdown{margin:0 0 6px;font-family:var(--font-script);font-size:clamp(28px,4.4vh,40px);line-height:1.2}
+.auth-expiry{margin:0 0 var(--block-gap);font-size:16px}
+.auth-redeem .auth-field{margin-bottom:var(--field-gap)}
+.auth-redeem input{text-transform:uppercase}
+.auth-redeem input::placeholder{text-transform:none}
 
 /* Laptop dan tablet: seluruh form pas di satu layar, ukuran mengikuti tinggi layar */
 @media (min-width:601px){
