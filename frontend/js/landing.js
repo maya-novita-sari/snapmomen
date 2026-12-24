@@ -34,19 +34,22 @@ const LANDING_LINKS = {
   location: '',
 };
 
-// Link kosong tidak diklik ke mana-mana, jadi tombol tetap tampil tapi tidak membuka halaman kosong.
+// Link kosong tidak membuka halaman apa pun. Tombol layanan memberi tahu bahwa linknya belum tersedia.
 function setupExternalLinks() {
   document.querySelectorAll('[data-link]').forEach((element) => {
     const url = LANDING_LINKS[element.dataset.link];
+    element.hidden = false;
     if (url) {
       element.href = url;
-      element.hidden = false;
       return;
     }
-    if (element.classList.contains('lp-pill')) {
-      element.addEventListener('click', (event) => event.preventDefault());
-    }
+    element.addEventListener('click', (event) => handleMissingLink(event, element));
   });
+}
+
+function handleMissingLink(event, element) {
+  event.preventDefault();
+  if (!element.classList.contains('lp-pill')) showToast('Segera hadir.');
 }
 
 // ---------- Header menu: tetap tampil saat scroll ----------
