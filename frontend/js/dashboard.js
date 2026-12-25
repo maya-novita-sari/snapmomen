@@ -108,7 +108,7 @@ const FRAME_IMAGE_MIN_SCALE = 0.3;
 const FRAME_SAVE_LABEL = 'Simpan';
 const FRAME_SAVING_LABEL = 'Menyimpan...';
 const FRAME_PROCESSING_LABEL = 'Memproses gambar...';
-const CATEGORY_LABELS = { free: 'Gratis', premium: 'Premium', custom: 'Custom' };
+const CATEGORY_LABELS = { free: 'Free', premium: 'Premium', custom: 'Custom' };
 
 let isSavingFrame = false;
 let frameImageTask = Promise.resolve();
@@ -305,12 +305,20 @@ function buildFrameCopyButtonHtml(frame) {
   });
 }
 
+function buildFramePremiumBadgeHtml(frame) {
+  if (frame.category === 'free') return '';
+  return '<span class="status-tag status-premium afc-badge">Premium</span>';
+}
+
 function buildFrameCardHtml(frame) {
   return `
     <div class="admin-frame-card">
-      <img src="${frame.image_url}" alt="${escapeHtml(frame.name)}" loading="lazy" decoding="async">
+      <div class="afc-thumb">
+        <img src="${frame.image_url}" alt="${escapeHtml(frame.name)}" loading="lazy" decoding="async">
+        ${buildFramePremiumBadgeHtml(frame)}
+      </div>
       <div class="afc-name">${escapeHtml(frame.name)}</div>
-      <div class="afc-meta">${frame.size} · ${buildFrameCategoryHtml(frame)}</div>
+      <div class="afc-meta">${buildFrameCategoryHtml(frame)} (${frame.size})</div>
       ${buildFrameOwnerHtml(frame)}
       <div class="afc-actions">
         ${buildFrameCopyButtonHtml(frame)}
@@ -320,10 +328,15 @@ function buildFrameCardHtml(frame) {
     </div>`;
 }
 
+function buildAddFrameTileHtml() {
+  return `<button type="button" class="afc-add" data-add-frame>
+    <span class="afc-add-plus">+</span><span>Tambah Bingkai</span></button>`;
+}
+
 function renderFramesGrid() {
   const grid = document.getElementById('adminFrameGrid');
   const frames = getAllFrames();
-  grid.innerHTML = frames.map(buildFrameCardHtml).join('') || '<p style="opacity:.6">Belum ada bingkai.</p>';
+  grid.innerHTML = frames.map(buildFrameCardHtml).join('') + buildAddFrameTileHtml();
 
   if (grid.dataset.bound) return;
   grid.dataset.bound = 'true';
@@ -333,6 +346,7 @@ function renderFramesGrid() {
 function handleFrameGridClick(event) {
   const button = event.target.closest('button');
   if (!button) return;
+  if (button.hasAttribute('data-add-frame')) openFrameModal();
   if (button.dataset.edit) openFrameModal(getAllFrames().find((frame) => frame.id === Number(button.dataset.edit)));
   if (button.dataset.delete) handleFrameDelete(Number(button.dataset.delete));
   if (button.dataset.copyToken) copyText(button.dataset.copyToken, 'Token disalin.');
@@ -424,7 +438,7 @@ function renderCodesTable(codes) {
       <td>${c.duration_days} hari</td>
       <td><span class="status-tag status-${c.status}">${statusLabel(c.status)}</span></td>
       <td>
-        <button class="btn btn-outline btn-sm" data-copy-code="${c.code}">Copy</button>
+        <button class="btn btn-outline btn-sm" data-copy-code="${c.code}">Salin</button>
         <button class="btn btn-danger btn-sm" data-delete-code="${c.id}">Hapus</button>
       </td>
     </tr>
@@ -502,10 +516,10 @@ function isPremiumUser(user) {
 }
 
 function buildUserStatusHtml(user) {
-  if (!isPremiumUser(user)) return '<span class="status-tag status-active">Gratis</span>';
+  if (!isPremiumUser(user)) return '<span class="status-tag status-free">Free</span>';
   const daysLeft = Math.ceil((new Date(user.premium_until) - new Date()) / 86400000);
-  return `<span class="status-tag status-used">${PREMIUM_ICON_HTML}Premium</span>
-    <span style="opacity:.6;font-size:.78rem">${daysLeft} hari lagi</span>`;
+  return `<span class="status-tag status-premium">Premium</span>
+    <span class="days-left">${daysLeft} hari lagi</span>`;
 }
 
 function renderUsersTable(filter) {
