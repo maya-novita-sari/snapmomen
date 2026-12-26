@@ -116,7 +116,7 @@ html{scroll-behavior:smooth}
 
 /* ---------- Frame ---------- */
 .lp-frame{position:relative; padding:var(--section-y) 0; background:var(--cream); overflow:hidden}
-.lp-blob-corner{width:clamp(110px,16vw,220px); aspect-ratio:1; left:calc(clamp(110px,16vw,220px) * -.45); top:calc(clamp(110px,16vw,220px) * -.5); background:var(--ink)}
+.lp-blob-corner{display:none}
 .lp-frame .lp-title,.lp-frame .lp-sub{position:relative; padding:0 var(--gutter)}
 .lp-frame .frame-showcase{display:flex; gap:clamp(16px,3vw,28px); overflow-x:auto; scroll-snap-type:x proximity;
   padding:20px max(var(--gutter),calc((100% - 960px)/2)) 26px; scrollbar-width:none; cursor:grab;
