@@ -159,35 +159,6 @@ function setupThemeEvents() {
     if (tab) switchThemeTab(tab.dataset.category);
   });
   byId('btn-open-token').addEventListener('click', openTokenModal);
-  setupThemeCarousel();
-}
-
-function setupThemeCarousel() {
-  byId('theme-scroll-prev').addEventListener('click', () => scrollThemes(-1));
-  byId('theme-scroll-next').addEventListener('click', () => scrollThemes(1));
-  dom.themeGrid.addEventListener('scroll', updateThemeArrows, { passive: true });
-  window.addEventListener('resize', updateThemeArrows);
-}
-
-function scrollThemes(direction) {
-  dom.themeGrid.scrollBy({ left: direction * dom.themeGrid.clientWidth * 0.8, behavior: 'smooth' });
-}
-
-function updateThemeArrows() {
-  const track = dom.themeGrid;
-  const maxScroll = track.scrollWidth - track.clientWidth;
-  byId('theme-scroll-prev').disabled = track.scrollLeft <= 2;
-  byId('theme-scroll-next').disabled = track.scrollLeft >= maxScroll - 2;
-}
-
-function revealSelectedTheme() {
-  const track = dom.themeGrid;
-  const selected = track.querySelector('.theme-option.selected');
-  const targetLeft = selected
-    ? selected.parentElement.offsetLeft - (track.clientWidth - selected.offsetWidth) / 2
-    : 0;
-  track.scrollTo({ left: Math.max(0, targetLeft), behavior: 'instant' });
-  updateThemeArrows();
 }
 
 function showThemeScreen() {
@@ -248,7 +219,6 @@ function renderThemeGrid() {
     markSelectedTheme();
   }
   dom.nextThemeButton.disabled = !StudioState.frame;
-  revealSelectedTheme();
 }
 
 function selectFirstAllowedTheme(themes) {
