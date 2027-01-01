@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Studio Foto Snapmomen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/studio.css">
 </head>
@@ -13,6 +16,7 @@
     <img src="assets/images/Bg.png" alt="" class="bg-img">
 </div>
 
+<a class="studio-brand" href="index.html">Snap Moment</a>
 <div class="app-container">
 
     <div id="screen-welcome" class="screen active">
@@ -93,7 +97,12 @@
                     </div>
                     <button class="btn-token" id="btn-open-token">Masukin Token</button>
                 </div>
-                <div class="theme-grid" id="theme-grid"></div>
+                <div class="theme-carousel">
+                    <button type="button" class="theme-arrow" id="theme-scroll-prev" aria-label="Bingkai sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                    <div class="theme-grid" id="theme-grid"></div>
+                    <button type="button" class="theme-arrow" id="theme-scroll-next" aria-label="Bingkai berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+                </div>
+                <p class="theme-hint">Geser ke kiri atau kanan untuk memilih bingkai</p>
             </div>
             <div class="theme-preview-side">
                 <div id="theme-preview" class="theme-preview">
